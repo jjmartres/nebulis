@@ -32,6 +32,7 @@ import {
   Wrench,
   NotebookPen,
   Cpu,
+  Printer,
   type LucideIcon,
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
@@ -131,6 +132,9 @@ import archiveRestoreShot from '../assets/help/archive/restore.webp';
 import logbookNightShot from '../assets/help/logbook/night-logbook.webp';
 import logbookNightsShot from '../assets/help/logbook/nights-marks.webp';
 import logbookPageShot from '../assets/help/logbook/logbook-page.webp';
+import reportsNightShot from '../assets/help/reports/print-night.webp';
+import reportsObjectShot from '../assets/help/reports/print-object.webp';
+import reportsLogbookShot from '../assets/help/reports/print-logbook.webp';
 import { TAB_ACTIVE } from '../components/filters/selection';
 
 /**
@@ -162,6 +166,7 @@ type SectionId =
   | 'annotate'
   | 'sky-map'
   | 'logbook'
+  | 'reports'
   | 'control'
   | 'control-setup'
   | 'telescopes'
@@ -200,6 +205,7 @@ const NAV: ({ id: SectionId; labelKey: string; icon?: LucideIcon; indent?: boole
   { id: 'annotate', labelKey: 'nav.annotate', icon: ScanSearch },
   { id: 'sky-map', labelKey: 'nav.skyMap', icon: Orbit },
   { id: 'logbook', labelKey: 'nav.logbook', icon: NotebookPen },
+  { id: 'reports', labelKey: 'nav.reports', icon: Printer },
   { id: 'telescopes', labelKey: 'nav.telescopes', icon: Telescope, groupKey: 'page.connectHeading' },
   { id: 'rig-setup', labelKey: 'nav.rigSetup', icon: Cpu },
   { id: 'custom-smb', labelKey: 'nav.customSmb', icon: Server },
@@ -942,6 +948,13 @@ function renderSection(id: SectionId, isDark: boolean, navigate: (id: SectionId)
       return (
         <GuideCard icon={NotebookPen} title={t('logbook.title')} lead={t('logbook.lead')} isDark={isDark}>
           <TourSteps isDark={isDark} steps={stepsFor('logbook', 3, t, [logbookNightShot, logbookNightsShot, logbookPageShot])} />
+        </GuideCard>
+      );
+
+    case 'reports':
+      return (
+        <GuideCard icon={Printer} title={t('reports.title')} lead={t('reports.lead')} isDark={isDark}>
+          <TourSteps isDark={isDark} steps={stepsFor('reports', 3, t, [reportsNightShot, reportsObjectShot, reportsLogbookShot])} />
         </GuideCard>
       );
 
