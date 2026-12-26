@@ -11,6 +11,7 @@ import {
   type FilterIntegration,
   type FilterSignalToNoise,
   type IntegrationGoal,
+  goalExposureOf,
 } from '../../lib/api/library';
 import { Tip } from '../ui/Tip';
 import { formatDuration } from '../../lib/captureMetrics';
@@ -409,9 +410,12 @@ function FilterRow({
   onToggle: () => void;
 }) {
   const { t } = useTranslation('library');
-  const pct = row.goalSec ? Math.min(100, Math.round((row.exposureSec / row.goalSec) * 100)) : null;
+  // A mosaic's frames are spread over its panels: each panel has only its share toward the goal.
+  const toward = goalExposureOf(row);
+  const pct = row.goalSec ? Math.min(100, Math.round((toward / row.goalSec) * 100)) : null;
   const done = pct !== null && pct >= 100;
-  const remaining = row.goalSec ? Math.max(0, row.goalSec - row.exposureSec) : 0;
+  const remaining = row.goalSec ? Math.max(0, row.goalSec - toward) : 0;
+  const panels = row.panels && row.panels > 1 ? row.panels : 0;
   const hasNights = row.nights.length > 0;
 
   return (
@@ -429,12 +433,19 @@ function FilterRow({
           </span>
           <span className="flex-1" />
           <span className={`text-sm tabular-nums ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-            {formatDuration(row.exposureSec)}
+            {formatDuration(panels && row.goalSec ? toward : row.exposureSec)}
             {row.goalSec ? (
               <span className={isDark ? 'text-slate-500' : 'text-slate-400'}> / {formatDuration(row.goalSec)}</span>
             ) : null}
           </span>
         </div>
+        {panels > 0 && (
+          <p className={`mt-0.5 text-[0.6875rem] ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+            {t(row.goalSec ? 'objectDetail.integrationSection.perPanelGoal' : 'objectDetail.integrationSection.perPanel', {
+              count: panels, each: formatDuration(toward), total: formatDuration(row.exposureSec),
+            })}
+          </p>
+        )}
         {pct !== null && (
           <>
             <div

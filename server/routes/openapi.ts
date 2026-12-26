@@ -3261,6 +3261,8 @@ export const spec = {
                 frames:      { type: 'integer' },
                 exposureSec: { type: 'integer' },
                 goalSec:     nullable({ type: 'integer' }),
+                panels:      { type: 'integer', description: 'Mosaic panels the frames were shot for, when two or more. Absent otherwise.' },
+                goalExposureSec: { type: 'integer', description: 'What counts toward the goal when it differs from exposureSec: a mosaic panel\'s share of the integration. Absent otherwise.' },
                 nights: {
                   type: 'array',
                   items: {

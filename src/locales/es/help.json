@@ -456,7 +456,7 @@
     "title": "Integración y equipos",
     "lead": "Sabe cuánto tiempo tiene cada objeto, con qué filtro y con qué montaje óptico.",
     "step1Title": "Leer la tarjeta Integración",
-    "step1Body": "La tarjeta Integración de la página de objeto muestra el tiempo captado con cada filtro, una meta que puedes fijar por filtro y lo que falta. Las tarjetas de la Biblioteca, la Lista de deseos y el Planificador también lo muestran, por ejemplo «faltan 4h · Ha».",
+    "step1Body": "La tarjeta Integración de la página de objeto muestra el tiempo captado con cada filtro, una meta que puedes fijar por filtro y lo que falta. Las tarjetas de la Biblioteca, la Lista de deseos y el Planificador también lo muestran, por ejemplo «faltan 4h · Ha». En un mosaico, el objetivo es la profundidad que necesita cada panel, así que cada panel cuenta su parte de las tomas: 4h 30m en 4 paneles son unas 1h 08m hacia un objetivo de 16h.",
     "step1Alt": "La tarjeta Integración con una barra y una meta para cada filtro",
     "step1Caption": "Página de objeto → Integración",
     "step2Title": "Fusionar nombres de filtros",

@@ -622,7 +622,11 @@
         "goalWhere": "L'objectif, {{goal}}, se règle dans Paramètres → Bibliothèque.",
         "far": "Rapport signal/bruit {{snr}} sur {{goal}} · plus de {{hours}} h encore",
         "farWhy": "Plus de 100 heures signifie le plus souvent que l'objet est très faible dans ce filtre, ou plus grand que le champ : il ressort alors à peine de ce qui l'entoure."
-      }
+      },
+      "perPanel_one": "{{count}} panneau : {{total}} au total, environ {{each}} pour lui",
+      "perPanel_other": "{{count}} panneaux : {{total}} au total, environ {{each}} par panneau",
+      "perPanelGoal_one": "Par panneau, sur {{count}} panneau ({{total}} au total)",
+      "perPanelGoal_other": "Par panneau, sur {{count}} panneaux ({{total}} au total, {{each}} chacun)"
     },
     "projectArchivesSection": {
       "heading": "Fichiers de traitement",

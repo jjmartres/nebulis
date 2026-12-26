@@ -6,7 +6,7 @@
 import { randomUUID } from 'crypto';
 import db from './db.js';
 import { isDiscTarget } from './discTargets.js';
-import { getIntegrationBreakdownAsync, getIntegrationGoals, listSubFrames } from './library/integration.js';
+import { getIntegrationBreakdownAsync, getIntegrationGoals, goalExposureOf, listSubFrames } from './library/integration.js';
 import { stmts as objectStmts } from './library/objects.js';
 import { getAllProcessedImagesForObject, type ProcessedImageRecord } from './library/processed.js';
 import type { ProjectPatchBody, ProjectPostBody } from './projectSchemas.js';
@@ -174,13 +174,13 @@ async function objectFacts(objectId: string): Promise<ObjectFacts> {
       pictured: pictured.has(date),
     }));
 
-  const goaled = breakdown.filters.flatMap(f => (f.goalSec === null ? [] : [{ goalSec: f.goalSec, have: f.exposureSec }]));
+  const goaled = breakdown.filters.flatMap(f => (f.goalSec === null ? [] : [{ goalSec: f.goalSec, have: goalExposureOf(f) }]));
   const goal = goaled.length === 0 ? null : {
     goalSec: goaled.reduce((s, f) => s + f.goalSec, 0),
     doneSec: goaled.reduce((s, f) => s + Math.min(f.have, f.goalSec), 0),
     leftSec: goaled.reduce((s, f) => s + Math.max(0, f.goalSec - f.have), 0),
   };
-  const goals = breakdown.filters.flatMap(f => (f.goalSec === null ? [] : [{ filter: f.filter, goalSec: f.goalSec, doneSec: f.exposureSec }]));
+  const goals = breakdown.filters.flatMap(f => (f.goalSec === null ? [] : [{ filter: f.filter, goalSec: f.goalSec, doneSec: goalExposureOf(f) }]));
   return { nights, goal, goals, pictures };
 }
 

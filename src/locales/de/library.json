@@ -613,7 +613,11 @@
         "goalWhere": "Das Ziel, {{goal}}, legen Sie unter Einstellungen → Bibliothek fest.",
         "far": "Signal-Rausch-Verhältnis {{snr}} von {{goal}} · noch über {{hours}} h",
         "farWhy": "Über 100 Stunden bedeutet meist, dass das Objekt in diesem Filter sehr schwach ist oder größer als das Bildfeld, wo es sich kaum von seiner Umgebung abhebt."
-      }
+      },
+      "perPanel_one": "{{count}} Feld: {{total}} insgesamt, etwa {{each}} dafür",
+      "perPanel_other": "{{count}} Felder: {{total}} insgesamt, etwa {{each}} pro Feld",
+      "perPanelGoal_one": "Pro Feld, über {{count}} Feld ({{total}} insgesamt)",
+      "perPanelGoal_other": "Pro Feld, über {{count}} Felder ({{total}} insgesamt, je {{each}})"
     },
     "projectArchivesSection": {
       "heading": "Bearbeitungsdateien",

@@ -456,7 +456,7 @@
     "title": "Integracja i zestawy",
     "lead": "Wiedz, ile czasu ma każdy obiekt, przez jaki filtr i w jakiej konfiguracji optycznej.",
     "step1Title": "Odczytaj kartę Integracja",
-    "step1Body": "Karta Integracja na stronie obiektu pokazuje czas zebrany przez każdy filtr, cel, który możesz ustawić dla każdego filtra, i ile jeszcze brakuje. Karty w Bibliotece, na liście życzeń i w Planerze też to pokazują, jako „brakuje 4h · Ha”.",
+    "step1Body": "Karta Integracja na stronie obiektu pokazuje czas zebrany przez każdy filtr, cel, który możesz ustawić dla każdego filtra, i ile jeszcze brakuje. Karty w Bibliotece, na liście życzeń i w Planerze też to pokazują, jako „brakuje 4h · Ha”. W mozaice cel to głębia potrzebna każdemu panelowi, więc każdy panel liczy swoją część klatek: 4h 30m na 4 panele to około 1h 08m wobec celu 16h.",
     "step1Alt": "Karta Integracja z paskiem i celem dla każdego filtra",
     "step1Caption": "Strona obiektu → Integracja",
     "step2Title": "Połącz nazwy filtrów",

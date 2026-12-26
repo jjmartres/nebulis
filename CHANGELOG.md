@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased
+### Fixed
+- **Mosaic goals:** on a mosaic, each panel counts its share of the frames toward the goal, so 4h 30m over 4 panels shows about 1h 08m of a 16h goal, with the split under the filter (thanks [@jjmartres](https://github.com/jjmartres))
 ## 2.4.0 (349) - December 16th, 2026
 ### New
 - **Home page:** Nebulis now opens on a dashboard of widgets for tonight's sky, your targets, your telescope and your recent captures. Arrange your own or start from a ready-made one. See **Help -> Home and dashboards**.

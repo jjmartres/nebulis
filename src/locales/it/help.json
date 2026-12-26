@@ -456,7 +456,7 @@
     "title": "Integrazione e setup",
     "lead": "Sappi quanto tempo ha ogni oggetto, con quale filtro e su quale configurazione ottica.",
     "step1Title": "Leggi la scheda Integrazione",
-    "step1Body": "La scheda Integrazione della pagina dell'oggetto mostra il tempo ripreso con ogni filtro, un obiettivo che puoi impostare per filtro e quanto manca. Lo mostrano anche le schede di Libreria, Lista dei desideri e Pianificatore, come \"mancano 4h · Ha\".",
+    "step1Body": "La scheda Integrazione della pagina dell'oggetto mostra il tempo ripreso con ogni filtro, un obiettivo che puoi impostare per filtro e quanto manca. Lo mostrano anche le schede di Libreria, Lista dei desideri e Pianificatore, come \"mancano 4h · Ha\". In un mosaico l'obiettivo è la profondità che serve a ogni pannello, quindi ogni pannello conta la sua parte delle pose: 4h 30m su 4 pannelli sono circa 1h 08m verso un obiettivo di 16h.",
     "step1Alt": "La scheda Integrazione con una barra e un obiettivo per ogni filtro",
     "step1Caption": "Pagina dell'oggetto → Integrazione",
     "step2Title": "Unisci i nomi dei filtri",

@@ -659,7 +659,11 @@
         "goalWhere": "A meta, {{goal}}, é definida em Configurações → Biblioteca.",
         "far": "Relação sinal-ruído {{snr}} de {{goal}} · mais de {{hours}} h a mais",
         "farWhy": "Mais de 100 horas geralmente significa que o objeto é muito fraco neste filtro, ou maior que o quadro, onde ele mal se destaca do entorno."
-      }
+      },
+      "perPanel_one": "{{count}} painel: {{total}} no total, cerca de {{each}} para ele",
+      "perPanel_other": "{{count}} painéis: {{total}} no total, cerca de {{each}} por painel",
+      "perPanelGoal_one": "Por painel, em {{count}} painel ({{total}} no total)",
+      "perPanelGoal_other": "Por painel, em {{count}} painéis ({{total}} no total, {{each}} cada)"
     },
     "projectArchivesSection": {
       "heading": "Arquivos de processamento",

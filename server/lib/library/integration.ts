@@ -43,6 +43,7 @@ import { creditStacks, longerRecord } from './stackCredit.js';
 import { picturedNights } from './observations.js';
 import { resolveLibraryFile } from './fileResolver.js';
 import { getCaptureInfoForObject, summarizeSessionCapture } from './captureInfo.js';
+import { framePanel } from '../mosaicPanel.js';
 
 /** FITS headers are 2880-byte blocks; 10 blocks = 360 cards, far beyond any
  *  capture app's header, while keeping a single bounded read per file. */
@@ -371,7 +372,18 @@ export interface FilterIntegration {
   /** Goal for this filter, or null when none is set. */
   goalSec: number | null;
   nights: NightIntegration[];
+  /** Mosaic panels this filter's frames were shot for, when two or more. Absent otherwise. */
+  panels?: number;
+  /**
+   * What counts toward the goal, when it differs from `exposureSec`: a mosaic's frames are spread over its panels, so
+   * each panel only gets its share. A goal is the depth wanted for the picture, which every panel needs. Absent when
+   * every frame counts in full.
+   */
+  goalExposureSec?: number;
 }
+
+/** What counts toward a filter's goal: its whole integration, or a mosaic panel's share of it. */
+export const goalExposureOf = (f: Pick<FilterIntegration, 'exposureSec' | 'goalExposureSec'>): number => f.goalExposureSec ?? f.exposureSec;
 
 export interface IntegrationBreakdown {
   objectId: string;
@@ -499,6 +511,8 @@ function compareFilters(a: string | null, b: string | null): number {
 function mergeBreakdowns(objectId: string, parts: IntegrationBreakdown[]): IntegrationBreakdown {
   const goals = new Map(getIntegrationGoals(objectId).map(g => [g.filter ?? NO_FILTER, g.goalSec]));
   const byFilter = new Map<string, Map<string, NightIntegration>>();
+  // A mosaic variant counts its panels' share toward the goal; the other parts count in full.
+  const panelled = new Map<string, { goal: number; panels: number; any: boolean }>();
   for (const part of parts) {
     for (const f of part.filters) {
       const key = f.filter ?? NO_FILTER;
@@ -508,18 +522,25 @@ function mergeBreakdowns(objectId: string, parts: IntegrationBreakdown[]): Integ
         const sum = nights.get(n.date) ?? { date: n.date, frames: 0, exposureSec: 0 };
         nights.set(n.date, { date: n.date, frames: sum.frames + n.frames, exposureSec: sum.exposureSec + n.exposureSec });
       }
+      const extra = panelled.get(key) ?? { goal: 0, panels: 0, any: false };
+      extra.goal += goalExposureOf(f);
+      extra.panels = Math.max(extra.panels, f.panels ?? 0);
+      extra.any ||= f.goalExposureSec !== undefined;
+      panelled.set(key, extra);
     }
   }
   for (const key of goals.keys()) if (!byFilter.has(key)) byFilter.set(key, new Map());
 
   const filters: FilterIntegration[] = [...byFilter].map(([key, nights]) => {
     const list = [...nights.values()].sort((a, b) => a.date.localeCompare(b.date));
+    const extra = panelled.get(key);
     return {
       filter: key === NO_FILTER ? null : key,
       frames: list.reduce((s, n) => s + n.frames, 0),
       exposureSec: list.reduce((s, n) => s + n.exposureSec, 0),
       goalSec: goals.get(key) ?? null,
       nights: list,
+      ...(extra?.any ? { panels: extra.panels, goalExposureSec: Math.round(extra.goal) } : {}),
     };
   });
   // Filters with frames first, then the ones that only have a goal, as for a single object.
@@ -613,7 +634,7 @@ type NightTotals = { date: string; frames: number; exposureSec: number };
 /** Raise when the way a kind of totals is added up changes, so every stored row of it is added up again. */
 // 2: a DWARF's "Duo-Band" filter is read as "HO" (dwarfFilters.ts), so totals saved before add up again.
 // 3: a `ms` exposure in a file name is thousandths of a second, not seconds.
-const TOTALS_VERSION = { nights: 3, filters: 4 } as const;
+const TOTALS_VERSION = { nights: 3, filters: 5 } as const;
 type TotalsKind = keyof typeof TOTALS_VERSION;
 
 const totalsStmts = {
@@ -874,6 +895,9 @@ function* breakdownSteps(
     totalExposureSec += exposureSec;
   };
 
+  // Per filter, the mosaic panels its frames name and the seconds shot for them.
+  const panelsOf = new Map<string, { panels: Set<string>; sec: number }>();
+
   let sinceYield = 0;
   for (const { relPath, night } of listSubFrames(objectId)) {
     if (++sinceYield >= BREAKDOWN_YIELD_EVERY) {
@@ -891,6 +915,13 @@ function* breakdownSteps(
     const exposureSec = header.exposureSec ?? capture?.exposureSec ?? DEFAULT_EXPOSURE_SEC;
 
     add(filter, night, 1, exposureSec);
+    const panel = framePanel(objectId, path.basename(relPath));
+    if (panel) {
+      const p = panelsOf.get(filter) ?? { panels: new Set<string>(), sec: 0 };
+      p.panels.add(panel);
+      p.sec += exposureSec;
+      panelsOf.set(filter, p);
+    }
   }
 
   // Sub-frames are often synced for only some nights, or only part of one. Where the device's own record of a night
@@ -942,12 +973,17 @@ function* breakdownSteps(
     const nightList = [...nights.values()]
       .map(n => ({ ...n, exposureSec: Math.round(n.exposureSec) }))
       .sort((a, b) => a.date.localeCompare(b.date));
+    const exposureSec = nightList.reduce((s, n) => s + n.exposureSec, 0);
+    const mosaic = panelsOf.get(filter);
+    const panels = mosaic?.panels.size ?? 0;
     withFrames.push({
       filter: filter === NO_FILTER ? null : filter,
       frames: nightList.reduce((s, n) => s + n.frames, 0),
-      exposureSec: nightList.reduce((s, n) => s + n.exposureSec, 0),
+      exposureSec,
       goalSec: goals.get(filter) ?? null,
       nights: nightList,
+      // Only a real mosaic: one panel alone is a plain field.
+      ...(mosaic && panels >= 2 ? { panels, goalExposureSec: Math.round(exposureSec - mosaic.sec + mosaic.sec / panels) } : {}),
     });
   }
   withFrames.sort((a, b) => compareFilters(a.filter, b.filter));
@@ -1026,8 +1062,8 @@ async function computeIntegrationProgressForGoalObjects(): Promise<ObjectIntegra
       .map(f => ({
         filter: f.filter,
         goalSec: f.goalSec,
-        exposureSec: f.exposureSec,
-        remainingSec: Math.max(0, f.goalSec - f.exposureSec),
+        exposureSec: goalExposureOf(f),
+        remainingSec: Math.max(0, f.goalSec - goalExposureOf(f)),
       }));
     if (filters.length === 0) continue;
     out.push({ objectId, filters, complete: filters.every(f => f.remainingSec === 0) });

@@ -613,7 +613,11 @@
         "goalWhere": "Het doel, {{goal}}, stel je in onder Instellingen → Bibliotheek.",
         "far": "Signaal-ruisverhouding {{snr}} van {{goal}} · nog meer dan {{hours}} u",
         "farWhy": "Meer dan 100 uur betekent meestal dat het object in dit filter erg zwak is, of groter dan het beeldveld, waar het nauwelijks boven zijn omgeving uitkomt."
-      }
+      },
+      "perPanel_one": "{{count}} paneel: {{total}} in totaal, ongeveer {{each}} ervoor",
+      "perPanel_other": "{{count}} panelen: {{total}} in totaal, ongeveer {{each}} per paneel",
+      "perPanelGoal_one": "Per paneel, over {{count}} paneel ({{total}} in totaal)",
+      "perPanelGoal_other": "Per paneel, over {{count}} panelen ({{total}} in totaal, {{each}} elk)"
     },
     "projectArchivesSection": {
       "heading": "Bewerkingsbestanden",

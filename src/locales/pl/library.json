@@ -705,7 +705,15 @@
         "goalWhere": "Cel, {{goal}}, ustawia się w Ustawienia → Biblioteka.",
         "far": "Stosunek sygnału do szumu {{snr}} z {{goal}} · ponad {{hours}} h więcej",
         "farWhy": "Ponad 100 godzin zwykle oznacza, że obiekt jest w tym filtrze bardzo słaby albo większy niż kadr, gdzie ledwo odróżnia się od otoczenia."
-      }
+      },
+      "perPanel_one": "{{count}} panel: łącznie {{total}}, około {{each}} na niego",
+      "perPanel_few": "{{count}} panele: łącznie {{total}}, około {{each}} na panel",
+      "perPanel_many": "{{count}} paneli: łącznie {{total}}, około {{each}} na panel",
+      "perPanel_other": "{{count}} panelu: łącznie {{total}}, około {{each}} na panel",
+      "perPanelGoal_one": "Na panel, przy {{count}} panelu (łącznie {{total}})",
+      "perPanelGoal_few": "Na panel, przy {{count}} panelach (łącznie {{total}}, po {{each}})",
+      "perPanelGoal_many": "Na panel, przy {{count}} panelach (łącznie {{total}}, po {{each}})",
+      "perPanelGoal_other": "Na panel, przy {{count}} panelach (łącznie {{total}}, po {{each}})"
     },
     "projectArchivesSection": {
       "heading": "Pliki obróbki",

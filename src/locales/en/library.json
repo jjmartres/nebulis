@@ -613,7 +613,11 @@
         "goalWhere": "The goal, {{goal}}, is set in Settings → Library.",
         "far": "Signal-to-noise {{snr}} of {{goal}} · over {{hours}} h more",
         "farWhy": "Over 100 hours usually means the object is very faint in this filter, or larger than the frame, where it barely stands out of what surrounds it."
-      }
+      },
+      "perPanel_one": "{{count}} panel: {{total}} in all, about {{each}} for it",
+      "perPanel_other": "{{count}} panels: {{total}} in all, about {{each}} per panel",
+      "perPanelGoal_one": "Per panel, over {{count}} panel ({{total}} in all)",
+      "perPanelGoal_other": "Per panel, over {{count}} panels ({{total}} in all, {{each}} each)"
     },
     "projectArchivesSection": {
       "heading": "Processing files",

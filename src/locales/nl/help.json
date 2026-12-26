@@ -456,7 +456,7 @@
     "title": "Integratie en opstellingen",
     "lead": "Weet hoeveel tijd elk object heeft, door welk filter en op welke optische opstelling.",
     "step1Title": "De kaart Integratie lezen",
-    "step1Body": "De kaart Integratie op de objectpagina toont de tijd per filter, een doel dat je per filter kunt instellen en wat er nog resteert. Ook kaarten in de Bibliotheek, de Verlanglijst en de Planner tonen het, bijvoorbeeld als \"nog 4h · Ha\".",
+    "step1Body": "De kaart Integratie op de objectpagina toont de tijd per filter, een doel dat je per filter kunt instellen en wat er nog resteert. Ook kaarten in de Bibliotheek, de Verlanglijst en de Planner tonen het, bijvoorbeeld als \"nog 4h · Ha\". Bij een mozaïek is het doel de diepte die elk paneel nodig heeft, dus telt elk paneel zijn deel van de opnamen: 4h 30m over 4 panelen is ongeveer 1h 08m richting een doel van 16h.",
     "step1Alt": "De kaart Integratie met een balk en een doel voor elk filter",
     "step1Caption": "Objectpagina → Integratie",
     "step2Title": "Filternamen samenvoegen",

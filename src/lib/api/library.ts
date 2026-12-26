@@ -1756,7 +1756,14 @@ export interface FilterIntegration {
   exposureSec: number;
   goalSec: number | null;
   nights: NightIntegration[];
+  /** Mosaic panels the frames were shot for, when two or more (servers before it leave it out). */
+  panels?: number;
+  /** What counts toward the goal when it differs from `exposureSec`: a mosaic panel's share of the integration. */
+  goalExposureSec?: number;
 }
+
+/** What counts toward a filter's goal: its whole integration, or a mosaic panel's share of it. */
+export const goalExposureOf = (f: Pick<FilterIntegration, 'exposureSec' | 'goalExposureSec'>): number => f.goalExposureSec ?? f.exposureSec;
 
 export interface IntegrationBreakdown {
   objectId: string;

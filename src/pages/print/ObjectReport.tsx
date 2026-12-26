@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { getObservations } from '../../lib/api/observations';
-import { getIntegrationByFilter, getLibraryObjects, getStackingPlan } from '../../lib/api/library';
+import { getIntegrationByFilter, getLibraryObjects, getStackingPlan, goalExposureOf } from '../../lib/api/library';
 import { getFrameNights, type NightQueueReport } from '../../lib/api/frameAnalysis';
 import { listJournal } from '../../lib/api/journal';
 import { familyIds } from '../../lib/variantFamily';
@@ -73,7 +73,7 @@ export function ObjectReport() {
                 f.filter ?? t('stackingExport.noFilter'),
                 formatNumber(f.frames),
                 formatDuration(f.exposureSec),
-                f.goalSec ? `${formatDuration(f.goalSec)} (${formatNumber(Math.min(100, (f.exposureSec / f.goalSec) * 100), { maximumFractionDigits: 0 })} %)` : '–',
+                f.goalSec ? `${formatDuration(f.goalSec)} (${formatNumber(Math.min(100, (goalExposureOf(f) / f.goalSec) * 100), { maximumFractionDigits: 0 })} %)` : '–',
               ])}
             />
           </div>

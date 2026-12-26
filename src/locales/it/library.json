@@ -614,7 +614,11 @@
         "goalWhere": "L'obiettivo, {{goal}}, si imposta in Impostazioni → Libreria.",
         "far": "Rapporto segnale/rumore {{snr}} su {{goal}} · oltre {{hours}} h in più",
         "farWhy": "Oltre 100 ore di solito significa che l'oggetto è molto debole in questo filtro, oppure più grande del fotogramma, dove emerge appena da ciò che lo circonda."
-      }
+      },
+      "perPanel_one": "{{count}} pannello: {{total}} in tutto, circa {{each}} per esso",
+      "perPanel_other": "{{count}} pannelli: {{total}} in tutto, circa {{each}} per pannello",
+      "perPanelGoal_one": "Per pannello, su {{count}} pannello ({{total}} in tutto)",
+      "perPanelGoal_other": "Per pannello, su {{count}} pannelli ({{total}} in tutto, {{each}} ciascuno)"
     },
     "projectArchivesSection": {
       "heading": "File di elaborazione",

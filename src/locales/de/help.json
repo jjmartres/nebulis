@@ -456,7 +456,7 @@
     "title": "Integration und Setups",
     "lead": "Wissen Sie, wie viel Zeit jedes Objekt hat, durch welchen Filter und an welchem optischen Aufbau.",
     "step1Title": "Die Integrationskarte lesen",
-    "step1Body": "Die Integrationskarte auf der Objektseite zeigt die durch jeden Filter aufgenommene Zeit, ein Ziel, das Sie pro Filter festlegen können, und was noch fehlt. Auch Karten in Bibliothek, Wunschliste und Planer zeigen es, etwa als „noch 4h · Ha“.",
+    "step1Body": "Die Integrationskarte auf der Objektseite zeigt die durch jeden Filter aufgenommene Zeit, ein Ziel, das Sie pro Filter festlegen können, und was noch fehlt. Auch Karten in Bibliothek, Wunschliste und Planer zeigen es, etwa als „noch 4h · Ha“. Bei einem Mosaik ist das Ziel die Tiefe, die jedes Feld braucht. Jedes Feld zählt daher seinen Anteil der Aufnahmen: 4h 30m auf 4 Felder sind etwa 1h 08m für ein Ziel von 16h.",
     "step1Alt": "Die Integrationskarte mit einem Balken und einem Ziel für jeden Filter",
     "step1Caption": "Objektseite → Integration",
     "step2Title": "Filternamen zusammenführen",

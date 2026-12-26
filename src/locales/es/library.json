@@ -621,7 +621,11 @@
         "goalWhere": "El objetivo, {{goal}}, se ajusta en Configuración → Biblioteca.",
         "far": "Relación señal/ruido {{snr}} de {{goal}} · más de {{hours}} h",
         "farWhy": "Más de 100 horas suele significar que el objeto es muy débil en este filtro, o más grande que el campo, donde apenas destaca de lo que lo rodea."
-      }
+      },
+      "perPanel_one": "{{count}} panel: {{total}} en total, unos {{each}} para él",
+      "perPanel_other": "{{count}} paneles: {{total}} en total, unos {{each}} por panel",
+      "perPanelGoal_one": "Por panel, en {{count}} panel ({{total}} en total)",
+      "perPanelGoal_other": "Por panel, en {{count}} paneles ({{total}} en total, {{each}} cada uno)"
     },
     "projectArchivesSection": {
       "heading": "Archivos de procesado",

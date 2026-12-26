@@ -456,7 +456,7 @@
     "title": "Intégration et rigs",
     "lead": "Sachez combien de temps chaque objet a reçu, à travers quel filtre et avec quel montage optique.",
     "step1Title": "Lire la carte Intégration",
-    "step1Body": "La carte Intégration de la page d'objet indique le temps de pose par filtre, un objectif réglable pour chaque filtre et ce qu'il reste à faire. Les cartes de la Bibliothèque, de la Liste de souhaits et du Planificateur l'affichent aussi, par exemple « reste 4h · Ha ».",
+    "step1Body": "La carte Intégration de la page d'objet indique le temps de pose par filtre, un objectif réglable pour chaque filtre et ce qu'il reste à faire. Les cartes de la Bibliothèque, de la Liste de souhaits et du Planificateur l'affichent aussi, par exemple « reste 4h · Ha ». Sur une mosaïque, l'objectif est la profondeur que chaque panneau doit atteindre : chaque panneau compte donc sa part des poses. 4h 30m sur 4 panneaux font environ 1h 08m vers un objectif de 16h.",
     "step1Alt": "La carte Intégration avec une barre et un objectif pour chaque filtre",
     "step1Caption": "Page d'objet → Intégration",
     "step2Title": "Fusionner les noms de filtres",

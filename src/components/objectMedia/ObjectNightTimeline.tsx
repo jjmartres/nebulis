@@ -7,7 +7,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { nightSafeColor } from '../../lib/nightSafeColor';
 import { formatDuration } from '../../lib/captureMetrics';
 import { formatDate } from '../../lib/formatLocale';
-import { getIntegrationByFilter, type MediaGroup } from '../../lib/api/library';
+import { getIntegrationByFilter, goalExposureOf, type MediaGroup } from '../../lib/api/library';
 import type { MediaAside } from './mediaAside';
 
 /** Nights shown before the list hands over to the Nights tab. */
@@ -123,7 +123,7 @@ export function ObjectNightTimeline({ objectId, nights, isAdmin, fallbackIntegra
               const goalSec = f.goalSec ?? 0;
               // Without sub-frames the per-filter split is unknown; a single goal then measures against the
               // object's whole integration, which is the only figure there is.
-              const done = measuredSec > 0 || goals.length > 1 ? f.exposureSec : doneSec;
+              const done = measuredSec > 0 || goals.length > 1 ? goalExposureOf(f) : doneSec;
               const pct = goalSec > 0 ? Math.min(100, Math.round((done / goalSec) * 100)) : 0;
               const reached = pct >= 100;
               return (

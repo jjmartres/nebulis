@@ -31,6 +31,7 @@ import {
   getGalleryImage, getLibraryFileUrl, getLibraryObjectThumbnailUrl, getLibraryObjects, getObjectCapture, toggleFavorite,
   getDeletedObjects, getDeletedSessions, restoreLibraryObject, restoreLibrarySession,
   setProcessingStatus,
+  goalExposureOf,
 } from '../lib/api/library';
 import { getCatalogEntry } from '../lib/api/catalog';
 import { getObservations } from '../lib/api/observations';
@@ -553,7 +554,9 @@ export function ObjectDetail() {
     const goalSec = (integrationByFilter?.filters ?? []).reduce((n, f) => n + (f.goalSec ?? 0), 0);
     if (goalSec <= 0) return null;
     const measured = integrationByFilter?.totalExposureSec ?? 0;
-    return { doneSec: measured > 0 ? measured : (totals.integrationSec ?? 0), goalSec };
+    // A mosaic counts each panel's share, as the integration section does.
+    const toward = (integrationByFilter?.filters ?? []).reduce((n, f) => n + goalExposureOf(f), 0);
+    return { doneSec: measured > 0 ? toward : (totals.integrationSec ?? 0), goalSec };
   }, [integrationByFilter, totals.integrationSec]);
   // "Set a goal" from the media column opens the integration editor; a new key restarts its auto-edit.
   const [goalEditRequest, setGoalEditRequest] = useState(0);

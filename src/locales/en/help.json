@@ -456,7 +456,7 @@
     "title": "Integration and rigs",
     "lead": "Know how much time each object has, through which filter, and on which optical setup.",
     "step1Title": "Read the Integration card",
-    "step1Body": "The object page's Integration card shows the time shot through each filter, a goal you can set per filter, and what is left. Library, Wishlist and Planner cards show it too, as \"4h left · Ha\".",
+    "step1Body": "The object page's Integration card shows the time shot through each filter, a goal you can set per filter, and what is left. Library, Wishlist and Planner cards show it too, as \"4h left · Ha\". On a mosaic, the goal is the depth each panel needs, so each panel counts its share of the frames: 4h 30m over 4 panels is about 1h 08m toward a 16h goal.",
     "step1Alt": "The Integration card with a bar and a goal for each filter",
     "step1Caption": "Object page → Integration",
     "step2Title": "Merge filter names",
