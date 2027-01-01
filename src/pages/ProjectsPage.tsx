@@ -17,6 +17,7 @@ import { GoalBar } from '../components/projects/GoalBar';
 import { NewProjectModal } from '../components/projects/NewProjectModal';
 import { AddToProjectModal } from '../components/projects/AddToProjectModal';
 import { LooseObjectList } from '../components/projects/LooseObjectList';
+import { ProjectBoard } from '../components/projects/ProjectBoard';
 import { listLooseObjects, listProjects, PROJECTS_QUERY_KEY, type LooseObject, type ProjectSummary } from '../lib/api/projects';
 import { formatDuration } from '../lib/captureMetrics';
 import { formatNumber } from '../lib/formatLocale';
@@ -50,7 +51,7 @@ export function ProjectsPage() {
   const finished = list.filter(p => p.status === 'finished');
   // The Finished tab only exists while something is finished; reopening the last one drops back to Projects.
   const requested = params.get('tab');
-  const view: 'projects' | 'loose' | 'finished' = requested === 'loose' ? 'loose' : requested === 'finished' && finished.length > 0 ? 'finished' : 'projects';
+  const view: 'projects' | 'loose' | 'finished' | 'board' = requested === 'loose' ? 'loose' : requested === 'board' ? 'board' : requested === 'finished' && finished.length > 0 ? 'finished' : 'projects';
   const loose = view === 'loose';
   const quiet = isDark ? 'text-slate-400' : 'text-slate-500';
   const surface = `rounded-2xl border ${isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-white'}`;
@@ -58,6 +59,7 @@ export function ProjectsPage() {
     { id: 'projects' as const, label: t('tabProjects'), count: projects.data ? open.length : undefined },
     ...(finished.length > 0 ? [{ id: 'finished' as const, label: t('tabFinished'), count: finished.length }] : []),
     { id: 'loose' as const, label: t('tabLoose'), count: unassigned.data?.total },
+    { id: 'board' as const, label: t('tabBoard'), count: undefined },
   ];
 
   const card = (p: ProjectSummary) => (
@@ -89,6 +91,7 @@ export function ProjectsPage() {
     </li>
   );
 
+  const board = view === 'board';
   const active = loose ? unassigned : projects;
 
   return (
@@ -125,10 +128,18 @@ export function ProjectsPage() {
         })}
       </div>
 
-      <QueryFailure queries={[heldFailure(active)]} />
-      {active.isLoading && <Loader2 className="h-5 w-5 animate-spin text-slate-400" />}
+      {!board && <QueryFailure queries={[heldFailure(active)]} />}
+      {!board && active.isLoading && <Loader2 className="h-5 w-5 animate-spin text-slate-400" />}
 
-      {!loose && projects.data && (
+      {board && (
+        <ProjectBoard
+          isAdmin={isAdmin}
+          onStart={row => setDialog({ kind: 'new', object: { id: row.objectId, name: row.objectName } })}
+          onAdd={row => setDialog({ kind: 'add', row })}
+        />
+      )}
+
+      {!loose && !board && projects.data && (
         <>
           {list.length === 0 && <p className={`text-sm ${quiet}`}>{t('empty')}</p>}
           {(view === 'finished' ? finished : open).length > 0 && (

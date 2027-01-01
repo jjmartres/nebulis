@@ -146,6 +146,7 @@ import homeDashboardShot from '../assets/help/home/dashboard.webp';
 import homeEditShot from '../assets/help/home/edit-dashboard.webp';
 import projectsListShot from '../assets/help/projects/list.webp';
 import projectsDetailShot from '../assets/help/projects/detail.webp';
+import projectsBoardShot from '../assets/help/projects/board.webp';
 import processDarkroomShot from '../assets/help/process/darkroom.webp';
 import processToolsShot from '../assets/help/process/processing-tools.webp';
 import stackingMenuShot from '../assets/help/stacking/menu.webp';
@@ -666,7 +667,7 @@ function renderSection(id: SectionId, isDark: boolean, navigate: (id: SectionId)
     case 'projects':
       return (
         <GuideCard icon={FolderKanban} title={t('projects.title')} lead={t('projects.lead')} isDark={isDark}>
-          <TourSteps isDark={isDark} steps={stepsFor('projects', 2, t, [projectsListShot, projectsDetailShot])} />
+          <TourSteps isDark={isDark} steps={stepsFor('projects', 3, t, [projectsListShot, projectsDetailShot, projectsBoardShot])} />
           <Note isDark={isDark}>{t('projects.note')}</Note>
         </GuideCard>
       );

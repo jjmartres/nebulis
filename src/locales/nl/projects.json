@@ -344,5 +344,44 @@
     "toolNotRun": "{{tool}} is nog niet uitgevoerd voor dit beeld, dus de stap ontbreekt.",
     "runTool": "{{tool}} uitvoeren",
     "notRunYet": "Nog niet uitgevoerd"
+  },
+  "tabBoard": "Bord",
+  "board": {
+    "intro": "Elk project in een kolom van de werkstroom. Kaarten schuiven vanzelf door zodra Nebulis het weet: doel bereikt, foto toegevoegd, project afgerond, foto gepubliceerd. Sleep voor de rest een kaart, of kies de kolom in het menu.",
+    "stage": {
+      "new": "Nieuwe nachten",
+      "collecting": "Verzamelen",
+      "ready": "Klaar om te bewerken",
+      "processing": "In bewerking",
+      "review": "Te beoordelen",
+      "publish": "Te publiceren",
+      "published": "Gepubliceerd",
+      "paused": "Gepauzeerd"
+    },
+    "hint": {
+      "new": "Data in geen enkel project",
+      "collecting": "Opnemen richting het doel",
+      "ready": "Genoeg data, nachten te bewerken",
+      "processing": "Wordt bewerkt",
+      "review": "Er is een foto, nog niet definitief",
+      "publish": "Definitief, nog niet online",
+      "published": "Op AstroBin of Reddit",
+      "paused": "Opzijgezet"
+    },
+    "emptyColumn": "Niets hier",
+    "showAll_one": "Nog {{count}} tonen",
+    "showAll_other": "Nog {{count}} tonen",
+    "lastNight": "Laatste nacht: {{date}}",
+    "drag": "{{name}} verplaatsen",
+    "startProcessing": "Bewerking starten",
+    "since": "Sinds {{date}}",
+    "markFinal": "Markeren als definitief",
+    "toPublish": "Openen om te publiceren",
+    "nightsSince_one": "+{{count}} nacht sindsdien",
+    "nightsSince_other": "+{{count}} nachten sindsdien",
+    "reprocess": "Opnieuw bewerken: terug naar Klaar",
+    "moveTo": "Kolom voor {{name}}",
+    "auto": "Automatisch",
+    "autoHint": "Het bord de kaart weer zelf laten plaatsen"
   }
 }

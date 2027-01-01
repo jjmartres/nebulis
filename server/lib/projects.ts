@@ -99,6 +99,7 @@ const stmts = {
     finalImageId = @finalImageId, finishedAt = @finishedAt, updatedAt = @updatedAt WHERE id = @id`),
   remove: db.prepare('DELETE FROM projects WHERE id = ?'),
   removeNights: db.prepare('DELETE FROM projectNights WHERE projectId = ?'),
+  removeBoardStage: db.prepare('DELETE FROM projectBoardStages WHERE projectId = ?'),
   nights: db.prepare<[string], { date: string; included: number }>('SELECT date, included FROM projectNights WHERE projectId = ?'),
   setNight: db.prepare(`INSERT INTO projectNights (projectId, date, included) VALUES (?, ?, ?)
     ON CONFLICT(projectId, date) DO UPDATE SET included = excluded.included`),
@@ -229,7 +230,7 @@ function build(row: Row, objectName: string, facts: ObjectFacts): ProjectDetail 
   };
 }
 
-function summaryOf(d: ProjectDetail): ProjectSummary {
+export function summaryOf(d: ProjectDetail): ProjectSummary {
   return {
     id: d.id, objectId: d.objectId, objectName: d.objectName, name: d.name, status: d.status, finishedAt: d.finishedAt,
     includeNewNights: d.includeNewNights, nights: d.nights, subFrames: d.subFrames, exposureSec: d.exposureSec,
@@ -237,18 +238,24 @@ function summaryOf(d: ProjectDetail): ProjectSummary {
   };
 }
 
-/** Projects of live objects, newest activity first. */
-export async function listProjects(objectId?: string): Promise<ProjectSummary[]> {
+/** Every project of a live object (or of one object), with its nights and pictures, in no set order. */
+export async function listProjectDetails(objectId?: string): Promise<ProjectDetail[]> {
   const rows = objectId === undefined ? stmts.all.all() : stmts.forObject.all(objectId);
   const facts = new Map<string, ObjectFacts>();
-  const out: ProjectSummary[] = [];
+  const out: ProjectDetail[] = [];
   for (const row of rows) {
     const object = liveObject(row.objectId);
     if (!object) continue;
     let known = facts.get(row.objectId);
     if (!known) facts.set(row.objectId, known = await objectFacts(row.objectId));
-    out.push(summaryOf(build(row, object.objectName, known)));
+    out.push(build(row, object.objectName, known));
   }
+  return out;
+}
+
+/** Projects of live objects, newest activity first. */
+export async function listProjects(objectId?: string): Promise<ProjectSummary[]> {
+  const out = (await listProjectDetails(objectId)).map(summaryOf);
   const activity = (p: ProjectSummary) => [p.updatedAt.slice(0, 10), p.nights[0] ?? ''].sort()[1];
   return out.sort((a, b) => activity(b).localeCompare(activity(a)) || b.updatedAt.localeCompare(a.updatedAt));
 }
@@ -327,6 +334,7 @@ export async function setProjectNights(id: string, dates: string[], included: bo
 export function deleteProject(id: string): boolean {
   return db.transaction(() => {
     stmts.removeNights.run(id);
+    stmts.removeBoardStage.run(id);
     return stmts.remove.run(id).changes > 0;
   })();
 }
