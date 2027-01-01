@@ -1,4 +1,4 @@
-import type { AstroObject, Session, ProcessedImage, ProjectArchive, ProjectArchiveContents, SessionCaptureSummary, ProcessingStatus, GalleryCrop, SessionFile } from '../../types';
+import type { AstroObject, Session, ProcessedImage, ProcessedImagePublication, ProjectArchive, ProjectArchiveContents, SessionCaptureSummary, ProcessingStatus, GalleryCrop, SessionFile } from '../../types';
 export type { ProcessedImage, ProjectArchive, ProjectArchiveContents, ProcessingStatus };
 import { fetchJSON, authHeaders, BASE, ApiRequestError } from './client';
 import type { ConnectionType as TransportKind } from './telescopes';
@@ -1581,6 +1581,8 @@ export interface LibraryImage {
   albumImageId?: string | null;
   /** Where a processed picture was published. Absent on older responses and lists built in the browser. */
   publishedOn?: ('astrobin' | 'reddit')[];
+  /** The addresses and days behind `publishedOn`. Absent on older responses and lists built in the browser. */
+  publication?: ProcessedImagePublication | null;
 }
 
 /** Paginated response envelope for /library/all-images. */

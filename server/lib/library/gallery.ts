@@ -25,7 +25,7 @@ import {
   findFallbackObservationImage,
   LIBRARY_API_BASE,
 } from './objects.js';
-import { isRenderableProcessedName } from './processed.js';
+import { isRenderableProcessedName, type ProcessedImagePublication } from './processed.js';
 import { ownerKeysWithVersions } from './imageVersions.js';
 import { TIFF_THUMBNAIL_PIPELINE_VERSION } from '../tiffThumbnail.js';
 import { localDateKey } from '../timezone.js';
@@ -76,6 +76,8 @@ export interface LibraryImageEntry {
   albumImageId: string | null;
   /** Where a processed picture was published ('astrobin', 'reddit'); empty for a raw file or one not published. */
   publishedOn: ('astrobin' | 'reddit')[];
+  /** The addresses and days behind `publishedOn`; null for a raw file or one not published. */
+  publication: ProcessedImagePublication | null;
 }
 
 export interface GetAllLibraryImagesOptions {
@@ -242,6 +244,7 @@ function walkAllLibraryImages(LIBRARY_DIR: string): LibraryImageBase[] {
         recordId: null,
         albumImageId: isAlbumStackName(file) ? stackAlbumId(filePath, obj.objectId) : null,
         publishedOn: [],
+        publication: null,
       });
     }
   }
@@ -272,6 +275,7 @@ function walkAllLibraryImages(LIBRARY_DIR: string): LibraryImageBase[] {
       recordId: null,
       albumImageId: isAlbumStackName(row.fileName) ? stackAlbumId(row.relPath, obj.objectId) : null,
       publishedOn: [],
+      publication: null,
     });
   }
 
@@ -287,9 +291,11 @@ function walkAllLibraryImages(LIBRARY_DIR: string): LibraryImageBase[] {
   // The upload day is the day at the observing site, not the server's: a Docker server runs in UTC, which is
   // already tomorrow every evening in the Americas.
   const siteZone = activeSiteTimeZone();
-  const published = new Map(db.prepare<[], { id: string; astrobin: number; reddit: number }>(
-    'SELECT processedImageId AS id, astrobinUrl IS NOT NULL AS astrobin, redditUrl IS NOT NULL AS reddit FROM processedImagePublications',
-  ).all().map(p => [p.id, [...(p.astrobin ? ['astrobin' as const] : []), ...(p.reddit ? ['reddit' as const] : [])]]));
+  const published = new Map(db.prepare<[], ProcessedImagePublication & { id: string }>(
+    'SELECT processedImageId AS id, astrobinUrl, astrobinAt, redditUrl, redditAt FROM processedImagePublications WHERE astrobinUrl IS NOT NULL OR redditUrl IS NOT NULL',
+  ).all().map(({ id, ...p }) => [id, p]));
+  const sitesOf = (p: ProcessedImagePublication | undefined): ('astrobin' | 'reddit')[] =>
+    p ? [...(p.astrobinUrl ? ['astrobin' as const] : []), ...(p.redditUrl ? ['reddit' as const] : [])] : [];
   for (const r of db.prepare<[], { id: string; objectId: string; date: string | null; filename: string; notes: string; uploadedAt: string | null }>(
     'SELECT id, objectId, date, filename, notes, uploadedAt FROM sessionProcessedImages',
   ).all()) {
@@ -320,7 +326,8 @@ function walkAllLibraryImages(LIBRARY_DIR: string): LibraryImageBase[] {
       hasHistory: withHistory.has(`proc:${r.id}`),
       recordId: r.id,
       albumImageId: r.id,
-      publishedOn: published.get(r.id) ?? [],
+      publishedOn: sitesOf(published.get(r.id)),
+      publication: published.get(r.id) ?? null,
     });
   }
 

@@ -895,8 +895,7 @@
     "editedImage": "Bewerkt in Nebulis",
     "removeFromFavorites": "Verwijderen uit favorieten",
     "addToFavorites": "Toevoegen aan favorieten",
-    "unknownDate": "Onbekende datum",
-    "published": "Gepubliceerd op {{sites}}"
+    "unknownDate": "Onbekende datum"
   },
   "backupStatus": {
     "backToLibrary": "Terug naar Bibliotheek",
@@ -2315,5 +2314,9 @@
       "on": "{{site}}, {{date}}",
       "none": "Nog niet gepubliceerd: plak in de laatste stap van elk tabblad het adres van de foto op AstroBin en dat van het Reddit-bericht, en Nebulis bewaart ze bij de foto."
     }
+  },
+  "publishedLinks": {
+    "open": "Bekijken op {{site}} · gepubliceerd op {{date}}",
+    "openNoDate": "Bekijken op {{site}}"
   }
 }
