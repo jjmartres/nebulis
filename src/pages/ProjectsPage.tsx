@@ -12,6 +12,8 @@ import { pageTabClass } from '../components/ui/pageTabClass';
 import { Button } from '../components/ui/Button';
 import { StackModal } from '../components/stacking/StackModal';
 import { StatusChip } from '../components/projects/StatusChip';
+import { StageChip } from '../components/projects/ProjectStage';
+import { useProjectStages } from '../hooks/useProjectStages';
 import { ProjectPicture } from '../components/projects/ProjectPicture';
 import { GoalBar } from '../components/projects/GoalBar';
 import { NewProjectModal } from '../components/projects/NewProjectModal';
@@ -47,6 +49,7 @@ export function ProjectsPage() {
   });
 
   const list = projects.data ?? [];
+  const stages = useProjectStages();
   const open = list.filter(p => p.status !== 'finished');
   const finished = list.filter(p => p.status === 'finished');
   // The Finished tab only exists while something is finished; reopening the last one drops back to Projects.
@@ -73,7 +76,7 @@ export function ProjectsPage() {
           {p.name !== p.objectName && <p className={`text-sm ${quiet}`}>{p.objectName}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <StatusChip status={p.status} />
+          {stages?.get(p.id) ? <StageChip stage={stages.get(p.id)!.stage} /> : <StatusChip status={p.status} />}
           <span className={`text-xs tabular-nums ${quiet}`}>
             {t('nights', { count: p.nights.length })} · {formatDuration(p.exposureSec)}
           </span>

@@ -96,6 +96,7 @@ const stmts = {
   insert: db.prepare(`INSERT INTO projects (id, objectId, name, includeNewNights, createdAt, updatedAt)
     VALUES (@id, @objectId, @name, @includeNewNights, @now, @now)`),
   finish: db.prepare('UPDATE projects SET finishedAt = ?, updatedAt = ? WHERE id = ? AND finishedAt IS NULL'),
+  reopen: db.prepare('UPDATE projects SET finishedAt = NULL, updatedAt = ? WHERE id = ? AND finishedAt IS NOT NULL'),
   save: db.prepare(`UPDATE projects SET name = @name, notes = @notes, includeNewNights = @includeNewNights,
     finalImageId = @finalImageId, finishedAt = @finishedAt, updatedAt = @updatedAt WHERE id = @id`),
   remove: db.prepare('DELETE FROM projects WHERE id = ?'),
@@ -328,6 +329,11 @@ export async function updateProject(id: string, patch: ProjectPatchBody): Promis
  */
 export function finishProject(id: string, at: string): boolean {
   return stmts.finish.run(at, new Date().toISOString(), id).changes > 0;
+}
+
+/** Opens a finished project again (the board moved it back before To publish). Answers whether anything changed. */
+export function reopenProject(id: string): boolean {
+  return stmts.reopen.run(new Date().toISOString(), id).changes > 0;
 }
 
 export async function setProjectNights(id: string, dates: string[], included: boolean): Promise<ProjectDetail> {

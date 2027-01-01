@@ -342,4 +342,26 @@ test.describe('Projects board', () => {
     await ready.getByRole('combobox', { name: 'Column for Orion, winter' }).selectOption('paused');
     await expect.poll(() => sent.at(-1)).toEqual({ path: '/board/projects/p1', body: { stage: 'paused' } });
   });
+
+  test('shows the same column on the list and on the project, and moves it from its page', async ({ page }) => {
+    const card = { ...project, stage: 'publish', autoStage: 'publish', movedAt: null, publication: null, nightsSincePublished: 0 };
+    const sent: unknown[] = [];
+    await page.route(BOARD_API, async route => {
+      const request = route.request();
+      if (request.method() === 'PUT') {
+        sent.push(request.postDataJSON());
+        return route.fulfill(json({ ...card, stage: 'review', movedAt: '2026-10-11T10:00:00.000Z' }));
+      }
+      return route.fulfill(json({ stages: ['new', 'collecting', 'ready', 'processing', 'review', 'publish', 'published', 'paused'], projects: [card], loose: { total: 0, objects: [] } }));
+    });
+    await mockProjects(page);
+    await page.goto('/projects');
+    await expect(page.getByText('To publish', { exact: true })).toBeVisible();
+
+    await page.goto('/projects/p1');
+    const column = page.getByRole('combobox', { name: 'Column for Orion, winter' });
+    await expect(column).toHaveValue('publish');
+    await column.selectOption('review');
+    await expect.poll(() => sent).toEqual([{ stage: 'review' }]);
+  });
 });
