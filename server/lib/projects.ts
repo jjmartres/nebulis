@@ -95,6 +95,7 @@ const stmts = {
   byId: db.prepare<[string], Row>('SELECT * FROM projects WHERE id = ?'),
   insert: db.prepare(`INSERT INTO projects (id, objectId, name, includeNewNights, createdAt, updatedAt)
     VALUES (@id, @objectId, @name, @includeNewNights, @now, @now)`),
+  finish: db.prepare('UPDATE projects SET finishedAt = ?, updatedAt = ? WHERE id = ? AND finishedAt IS NULL'),
   save: db.prepare(`UPDATE projects SET name = @name, notes = @notes, includeNewNights = @includeNewNights,
     finalImageId = @finalImageId, finishedAt = @finishedAt, updatedAt = @updatedAt WHERE id = @id`),
   remove: db.prepare('DELETE FROM projects WHERE id = ?'),
@@ -203,7 +204,10 @@ function build(row: Row, objectName: string, facts: ObjectFacts): ProjectDetail 
   const included = objectNights.filter(n => n.included);
   const dates = new Set(included.map(n => n.date));
   const final = facts.pictures.find(p => p.id === row.finalImageId) ?? null;
-  const pictures = facts.pictures.filter(p => p === final || [p.date, ...(p.runDates ?? [])].some(d => d !== null && dates.has(d)));
+  // A picture filed under no night (uploaded as it is, with no processing run) belongs to every project of its object:
+  // without it, it could not be chosen as the final picture, nor its publication found by the board.
+  const noNight = (p: ProcessedImageRecord) => !p.date && !(p.runDates?.length);
+  const pictures = facts.pictures.filter(p => p === final || noNight(p) || [p.date, ...(p.runDates ?? [])].some(d => d !== null && dates.has(d)));
   // A JPG or PNG has no thumbnail of its own: its preview is the small copy.
   const shown = (p: ProcessedImageRecord) => p.thumbUrl ?? p.previewUrl;
   const newest = [...pictures].sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt)).find(shown);
@@ -316,6 +320,14 @@ export async function updateProject(id: string, patch: ProjectPatchBody): Promis
     });
   })();
   return getProject(id);
+}
+
+/**
+ * Marks a project finished at `at`, unless it already is. The board calls it when a project reaches Published, so a
+ * picture online ends the project here too. Answers whether anything changed.
+ */
+export function finishProject(id: string, at: string): boolean {
+  return stmts.finish.run(at, new Date().toISOString(), id).changes > 0;
 }
 
 export async function setProjectNights(id: string, dates: string[], included: boolean): Promise<ProjectDetail> {

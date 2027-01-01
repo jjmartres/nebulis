@@ -119,6 +119,7 @@
     "noNights": "Todavía no hay noches en este proyecto.",
     "goalsOf": "Los objetivos cuentan todas las noches de {{object}}, no solo las de este proyecto.",
     "noPictures": "Todavía no se ha creado nada con estas noches.",
+    "noNight": "Sin noche asociada",
     "useFinal": "Usar como imagen final",
     "clearFinal": "Quitar imagen final",
     "isFinal": "Imagen final",

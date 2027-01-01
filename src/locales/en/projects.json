@@ -119,6 +119,7 @@
     "noNights": "No nights in this project yet.",
     "goalsOf": "Goals count every {{object}} night, not only this project's.",
     "noPictures": "Nothing has been made from these nights yet.",
+    "noNight": "Filed under no night",
     "useFinal": "Use as final picture",
     "clearFinal": "Clear final picture",
     "isFinal": "Final picture",
